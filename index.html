@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhoneZone – Eng arzon telefonlar O‘zbekistonda!</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="phonezone.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container">
+      <h1 class="logo">PhoneZone</h1>
+      <div class="controls">
+        <form id="search-form" class="search-bar">
+          <input type="text" id="search-input" placeholder="Telefon qidirish... (masalan, 'eng qimmat iPhone')">
+          <button type="submit"><i class="fas fa-search"></i></button>
+          <button type="button" id="voice-search-btn"><i class="fas fa-microphone"></i></button>
+        </form>
+        <a href="#" id="chatbot-btn"><i class="fas fa-robot"></i> AI Yordam</a>
+        <button id="theme-toggle">Theme</button>
+        <a href="#" id="cart-btn">Savatcha (<span id="cart-count">0</span>)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>iPhone 16 Pro Max – Yangi kelgan!</h1>
+      <p>Endi faqat <strong>18 990 000 so‘m</strong> dan boshlab!</p>
+      <button class="banner-btn">Hozir sotib olish</button>
+    </div>
+  </section>
+
+  <!-- ASOSIY TELEFONLAR -->
+  <section class="featured">
+    <div class="container">
+      <h2>Eng mashhur telefonlar</h2>
+      <p class="subtitle">Bugun eng ko‘p tanlangan modellar</p>
+      <div id="search-results" class="products" style="display:none;"></div>
+      <div id="product-list" class="products"></div>
+    </div>
+  </section>
+
+  <!-- REKLAMA BANNER (AKSIYAGA BOSILADI) -->
+  <section class="banner">
+    <div class="container">
+      <div class="banner-content">
+        <h3>BLACK FRIDAY AKSİYASI!</h3>
+        <p>3 ta va undan ko‘p telefon sotib olsangiz – <strong>20% chegirma</strong>!</p>
+        <button class="banner-btn">Aksiyaga kirish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AKSIYA BO‘LIMI (dastlab yashirin) -->
+  <section id="aksiya-section" class="featured" style="display:none; background:#fff8e1;">
+    <div class="container">
+      <h2 style="color:#d32f2f; text-align:center;">BLACK FRIDAY – 20% CHEGIRMA!</h2>
+      <p class="subtitle" style="text-align:center; font-size:1.3rem; color:#c62828;">
+        3 ta yoki undan ko‘p telefon tanlasangiz – avtomatik -20%!
+      </p>
+      <div id="aksiya-products" class="products"></div>
+      <div style="text-align:center; margin-top:40px;">
+        <button onclick="closeAksiya()" style="background:#d32f2f; color:white; padding:12px 30px; border:none; border-radius:8px; font-size:1.1rem; cursor:pointer;">
+          Aksiyani yopish
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAVATCHA MODAL -->
+  <div id="cart-modal" class="cart-modal hidden">
+    <div class="cart-overlay" id="close-cart-overlay"></div>
+    <div class="cart-content">
+      <div class="cart-header">
+        <h3>Savatchangizdagi telefonlar</h3>
+        <button id="close-cart">×</button>
+      </div>
+      <div id="cart-empty" class="text-center py-4">
+        <p>Hozircha savatcha bo‘sh</p>
+      </div>
+      <ul id="cart-items"></ul>
+      <p id="cart-total" class="cart-total"></p>
+      <div class="cart-buttons">
+        <button id="clear-cart" class="clear-btn">Tozalash</button>
+        <button id="checkout-btn">Buyurtma berish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHATBOT MODAL -->
+  <div id="chatbot-modal" class="cart-modal hidden">
+    <div class="cart-overlay" id="close-chatbot-overlay"></div>
+    <div class="cart-content" style="max-width: 600px;">
+      <div class="cart-header">
+        <h3>AI Yordamchi – Savollaringizga javob beraman!</h3>
+        <button id="close-chatbot">×</button>
+      </div>
+      <div id="chat-messages" class="py-4" style="min-height: 200px; max-height: 400px; overflow-y: auto; border-bottom: 1px solid #eee;"></div>
+      <div class="mt-4 flex">
+        <input type="text" id="chat-input" placeholder="Savolingizni yozing... (masalan, 'iPhone 16 haqida')" class="flex-1 p-2 border rounded-l-lg">
+        <button id="send-chat" class="bg-var(--accent) text-white p-2 rounded-r-lg">Yuborish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>PhoneZone</h4>
+          <p>O‘zbekistondagi eng ishonchli telefon do‘koni. 2 yil kafolat!</p>
+        </div>
+        <div class="footer-section">
+          <h4>Aloqa</h4>
+          <p>+998 99 123-45-67</p>
+          <p>info@phonezone.uz</p>
+        </div>
+        <div class="footer-section">
+          <h4>Ijtimoiy tarmoqlar</h4>
+          <div class="social-links">
+            <a href="https://t.me/phonezone_uz"><i class="fab fa-telegram"></i> Telegram</a>
+            <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 PhoneZone.uz – Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="phonezone.js"></script>
+</body>
+</html>
