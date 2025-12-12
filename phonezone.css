@@ -1,0 +1,114 @@
+:root{
+    --bg:#f8fafc;--card:#fff;--text:#222;--accent:#e91e63;--muted:#666;--shadow:rgba(0,0,0,0.1);--footer-bg:#1c2833;
+  }
+  [data-theme="dark"]{
+    --bg:#0d141b;--card:#101b24;--text:#e7eef7;--accent:#ff4081;--muted:#aabfd1;--shadow:rgba(0,0,0,0.6);--footer-bg:#17212b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  body{background:var(--bg);color:var(--text);transition:all .3s;min-height:100vh;display:flex;flex-direction:column;}
+
+
+  .container{max-width:1200px;margin:0 auto;padding:0 20px;}
+  .navbar{background:var(--card);padding:15px 20px;position:sticky;top:0;z-index:1000;box-shadow:0 4px 15px var(--shadow);display:flex;justify-content:space-between;align-items:center;}
+  .logo{color:var(--accent);font-size:1.9rem;font-weight:700;}
+  .controls{gap:15px;display:flex;align-items:center;}
+  #theme-toggle,.add-btn,#checkout-btn,.banner-btn{background:var(--accent);color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:600;transition:.3s;}
+  #theme-toggle:hover,.add-btn:hover,#checkout-btn:hover,.banner-btn:hover{transform:scale(1.05);}
+  #cart-btn{background:var(--card);color:var(--text);padding:10px 16px;border-radius:8px;text-decoration:none;box-shadow:0 3px 12px var(--shadow);}
+  .hero{background:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),url('https://i.imgur.com/9kLmN2v.jpg') center/cover;color:#fff;text-align:center;padding:120px 20px;}
+  .hero h1{font-size:3rem;margin-bottom:15px;}
+  .hero p{font-size:1.4rem;margin-bottom:25px;}
+  .featured{padding:60px 20px;text-align:center;flex:1;}
+  .subtitle{color:var(--muted);margin-bottom:30px;}
+
+
+  .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:25px;margin-top:30px;}
+
+  .product-card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 6px 20px var(--shadow);transition:.3s;position:relative;}
+  .product-card:hover{transform:translateY(-10px);}
+  .product-card img{width:100%;height:240px;object-fit:contain;background:#f8f9fa;padding:20px;}
+  .product-card h3{padding:0 15px;font-size:1.1rem;height:60px;display:flex;align-items:center;justify-content:center;}
+
+  
+  .price{color:var(--accent);font-size:1.5rem;font-weight:700;margin:15px 0;}
+  .banner{background:linear-gradient(135deg,#c62828,#d32f2f);color:#fff;padding:60px 20px;text-align:center;border-radius:15px;margin:40px 0;cursor:pointer;}
+  .banner h3{font-size:2.2rem;}
+  #aksiya-section .product-card{border:4px solid #d32f2f;}
+  #aksiya-section .product-card::after{content:"AKSIYA -20%";position:absolute;top:10px;right:10px;background:#d32f2f;color:#fff;padding:6px 12px;border-radius:20px;font-weight:bold;font-size:0.85rem;}
+  .cart-modal{position:fixed;inset:0;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;z-index:9999;}
+  .cart-content{background:var(--card);width:90%;max-width:520px;border-radius:15px;padding:25px;max-height:90vh;overflow-y:auto;color:var(--text);}
+  .cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+  #cart-items li{padding:12px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;}
+  .cart-total{font-weight:700;font-size:1.2rem;margin:20px 0;padding:15px;background:#f8f9fa;border-radius:8px;}
+  .clear-btn{background:#dc3545;color:#fff;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;}
+  .footer{background:var(--footer-bg);color:#fff;margin-top:auto;padding:50px 20px 20px;}
+  .footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;}
+  .footer-section h4{color:var(--accent);margin-bottom:15px;}
+  .social-links a{color:#fff;margin-right:15px;font-size:1.4rem;}
+  .footer-bottom{text-align:center;padding:20px;border-top:1px solid rgba(255,255,255,0.1);opacity:0.8;}
+  .hidden{display:none!important;}
+  .text-center{text-align:center;}
+
+  #chat-messages p {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+  }
+  #chat-messages .user-msg {
+    background: var(--accent);
+    color: #fff;
+    text-align: right;
+  }
+  #chat-messages .ai-msg {
+    background: #f1f1f1;
+    color: var(--text);
+    text-align: left;
+  }
+  .flex {
+    display: flex;
+  }
+  .py-4 {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  .mt-4 {
+    margin-top: 1rem;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px var(--shadow);
+  }
+  #search-input {
+    border: none;
+    padding: 10px 15px;
+    width: 250px;
+    background: transparent;
+    color: var(--text);
+  }
+  .search-bar button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+  }
+  #search-results .product-card {
+    border: 2px solid var(--accent);
+  }
+  #voice-search-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-left: 1px solid rgba(255,255,255,0.2);
+  }
+
+  #voice-search-btn.listening {
+    background: #d32f2f; /* Qizil rang – tinglash holatida */
+  }
